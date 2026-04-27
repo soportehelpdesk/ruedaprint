@@ -1,0 +1,158 @@
+/* ============================================================
+   1. BASE I VARIABLES
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap');
+
+:root {
+    --neon: #00f2ff;
+    --bg: #050505;
+    --card: #121212;
+    --radius: 18px;
+}
+
+* { 
+    margin: 0; padding: 0; box-sizing: border-box; 
+    font-family: 'Montserrat', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body { background-color: var(--bg); color: white; line-height: 1.4; overflow-x: hidden; }
+
+/* ============================================================
+   2. COMPONENTS COMUNS (Botó Tornar i Botons d'Acció)
+   ============================================================ */
+nav { 
+    position: fixed; top: 0; width: 100%; padding: 20px; 
+    display: flex; justify-content: flex-start; z-index: 1000;
+}
+
+.back-btn { 
+    background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px);
+    color: var(--neon); text-decoration: none; font-size: 0.8rem;
+    font-weight: 900; padding: 12px 25px; border-radius: 50px;
+    border: 1px solid var(--neon); transition: 0.3s;
+}
+.back-btn:active { background: var(--neon); color: black; box-shadow: 0 0 20px var(--neon); }
+
+/* EL BOTÓ "PREMIUM" (Usat a Portada i Formularis) */
+.btn-action {
+    width: 100%; padding: 22px; font-size: 1rem; font-weight: 900;
+    text-align: center; text-decoration: none; color: white;
+    background: var(--card); border: 2px solid var(--neon);
+    border-radius: var(--radius); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase; cursor: pointer; display: block;
+}
+.btn-action:active, .btn-action:hover { 
+    transform: scale(1.05) translateY(-5px); 
+    background: var(--neon); color: black; 
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.6); 
+}
+
+/* ============================================================
+   3. ESTILS DE LA PORTADA (index.html)
+   ============================================================ */
+.body-portada { 
+    height: 100vh; display: flex; flex-direction: column; 
+    justify-content: center; align-items: center; padding: 20px;
+}
+.logo-principal { 
+    font-size: clamp(3.5rem, 15vw, 6rem); line-height: 0.9; letter-spacing: -2px;
+    margin-bottom: 50px; text-align: center;
+    background: linear-gradient(to bottom, #fff, var(--neon));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.btn-group-portada { 
+    width: 100%; max-width: 350px; display: flex; flex-direction: column; gap: 20px; 
+}
+
+/* ============================================================
+   4. ESTILS PÀGINES INTERNES (Estructura)
+   ============================================================ */
+.page-container { 
+    padding: 140px 20px 60px; 
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; 
+}
+.glass-card { 
+    background: var(--card); border-radius: var(--radius); 
+    padding: 30px; border: 1px solid rgba(255,255,255,0.1);
+    width: 100%; max-width: 600px;
+}
+.section-title { 
+    font-size: 2.2rem; font-weight: 900; color: var(--neon); 
+    text-transform: uppercase; margin-bottom: 25px; text-align: center; 
+}
+
+/* ============================================================
+   5. PÀGINA: CONTACTE (contacto.html)
+   ============================================================ */
+.modern-form { display: flex; flex-direction: column; gap: 15px; }
+.modern-form input, .modern-form textarea { 
+    width: 100%; padding: 18px; border-radius: 12px; border: 1px solid #333;
+    background: #000; color: white; font-size: 16px; 
+}
+.modern-form input:focus { border-color: var(--neon); outline: none; }
+
+/* ============================================================
+   6. PÀGINA: QUIÉNES SOMOS (sobre.html)
+   ============================================================ */
+.info-grid { display: flex; flex-direction: column; gap: 30px; }
+.img-maquina { 
+    width: 100%; 
+    border-radius: 15px; 
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+.description-text { 
+    color: #ddd; 
+    font-size: 1.1rem; 
+    margin-bottom: 30px; 
+    text-align: left; /* Més elegant per a textos llargs */
+    line-height: 1.6;
+}
+
+.social-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+    margin-top: 20px;
+}
+
+.social-btn { 
+    padding: 20px; 
+    background: rgba(255,255,255,0.05); 
+    border-radius: 15px;
+    text-align: center; 
+    color: white; 
+    font-size: 2rem; 
+    border: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Efecte en tocar: Instagram (Gradient Rosa) i TikTok (Cian/Roig) */
+.social-btn:active { 
+    transform: scale(0.95);
+    border-color: var(--neon);
+    color: var(--neon);
+    background: rgba(0, 242, 255, 0.1);
+}
+/* ============================================================
+   7. PÀGINA: PUNTOS (puntos.html)
+   ============================================================ */
+.mapa-wrapper { 
+    height: 400px; border-radius: 15px; overflow: hidden; 
+    border: 2px solid var(--neon); 
+}
+
+/* ============================================================
+   8. RESPONSIVE
+   ============================================================ */
+@media (min-width: 768px) {
+    .info-grid { flex-direction: row; align-items: center; }
+    .img-maquina { max-width: 300px; }
+    .logo-principal { font-size: 5rem; }
+    .btn-group-portada { flex-direction: row; max-width: 900px; }
+}
